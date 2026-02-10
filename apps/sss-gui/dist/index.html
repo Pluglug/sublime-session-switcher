@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sublime Session Switcher</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="grid"></div>
+    </div>
+
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo">SSS</div>
+          <div>
+            <h1>Session Switcher</h1>
+            <p>Snapshot, reset, and restore Sublime sessions safely.</p>
+          </div>
+        </div>
+        <div class="status" id="status-pill">
+          <span class="dot" id="status-dot"></span>
+          <span id="status-text">Checking Sublime…</span>
+        </div>
+      </header>
+
+      <section class="quick">
+        <div class="field">
+          <label for="new-name">Snapshot name</label>
+          <input id="new-name" type="text" placeholder="before_cleanup" />
+        </div>
+        <div class="field">
+          <label for="new-note">Note</label>
+          <input id="new-note" type="text" placeholder="optional" />
+        </div>
+        <div class="quick-actions">
+          <button class="primary" id="btn-snapshot">Snapshot</button>
+          <button class="primary" id="btn-snapshot-reset">Snapshot + Reset</button>
+          <button class="ghost" id="btn-refresh">Refresh</button>
+        </div>
+      </section>
+
+      <div class="content">
+        <aside class="sidebar">
+          <div class="toolbar">
+            <input id="filter-input" type="text" placeholder="Filter by name or folder" />
+            <div class="toolbar-row">
+              <select id="sort-select">
+                <option value="date">Sort by date</option>
+                <option value="name">Sort by name</option>
+                <option value="size">Sort by size</option>
+              </select>
+              <select id="order-select">
+                <option value="desc">Desc</option>
+                <option value="asc">Asc</option>
+              </select>
+            </div>
+            <label class="checkbox">
+              <input id="pinned-only" type="checkbox" />
+              <span>Pinned only</span>
+            </label>
+          </div>
+
+          <div class="list" id="snapshot-list"></div>
+          <div class="empty" id="empty-state">No snapshots yet.</div>
+        </aside>
+
+        <main class="detail">
+          <div class="detail-card">
+            <div class="detail-header">
+              <div>
+                <h2 id="detail-title">Select a snapshot</h2>
+                <p id="detail-subtitle">Choose from the list to view details.</p>
+              </div>
+              <label class="checkbox">
+                <input id="detail-pinned" type="checkbox" />
+                <span>Pinned</span>
+              </label>
+            </div>
+
+            <div class="meta-grid">
+              <div>
+                <span class="meta-label">Created</span>
+                <span class="meta-value" id="detail-created">-</span>
+              </div>
+              <div>
+                <span class="meta-label">Size</span>
+                <span class="meta-value" id="detail-size">-</span>
+              </div>
+              <div>
+                <span class="meta-label">Session</span>
+                <span class="meta-value" id="detail-session">-</span>
+              </div>
+              <div>
+                <span class="meta-label">Autosave</span>
+                <span class="meta-value" id="detail-autosave">-</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="detail-name">Name</label>
+              <input id="detail-name" type="text" placeholder="name" />
+            </div>
+            <div class="field">
+              <label for="detail-note">Note</label>
+              <textarea id="detail-note" rows="4" placeholder="notes"></textarea>
+            </div>
+
+            <div class="detail-actions">
+              <button class="primary" id="btn-restore">Restore</button>
+              <button class="ghost" id="btn-open">Open Folder</button>
+              <button class="ghost" id="btn-save-meta">Save Meta</button>
+              <button class="danger" id="btn-reset">Reset Current</button>
+            </div>
+
+            <div class="danger-zone">
+              <button class="ghost" id="btn-close">Close Sublime</button>
+              <button class="danger" id="btn-delete">Delete Snapshot</button>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
