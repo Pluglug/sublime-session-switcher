@@ -1,0 +1,15 @@
+[package]
+name = "sss"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+clap.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+tracing-appender.workspace = true
+time.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sss-core = { path = "../sss-core" }
